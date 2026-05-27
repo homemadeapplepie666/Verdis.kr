@@ -1,0 +1,1067 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>베리디스 카엘리우스 오란템 — 고해신부 캐릭터 시트</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=Cinzel:wght@400;600;700&family=Crimson+Text:ital,wght@0,400;0,600;1,400;1,600&display=swap" rel="stylesheet">
+
+<style>
+  :root {
+    --gold: #c9a84c;
+    --gold-light: #e8d08a;
+    --gold-dark: #8b6914;
+    --deep-green: #0a1a0a;
+    --mid-green: #0d2b0d;
+    --leaf-green: #1a4a1a;
+    --accent-green: #2d6e2d;
+    --blood: #6b0e0e;
+    --blood-light: #8b1a1a;
+    --cream: #f0e8c8;
+    --parchment: #d4c89a;
+    --shadow: rgba(0,0,0,0.85);
+    --glass-red: rgba(120,20,20,0.45);
+    --glass-blue: rgba(20,40,120,0.45);
+    --glass-gold: rgba(180,130,20,0.45);
+    --glass-green: rgba(20,80,20,0.45);
+    --glass-purple: rgba(60,20,100,0.45);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background-color: var(--deep-green);
+    color: var(--cream);
+    font-family: 'Crimson Text', Georgia, serif;
+    font-size: 16px;
+    line-height: 1.7;
+    overflow-x: hidden;
+    cursor: crosshair;
+  }
+
+  /* ── FIXED BACKGROUND INSECTS ── */
+  .insect-bg {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+  }
+
+  .insect-bg img {
+    position: absolute;
+    opacity: 0.13;
+    filter: sepia(60%) hue-rotate(60deg) brightness(0.7);
+    animation: insectFloat linear infinite;
+  }
+
+  .insect-bg img:nth-child(1)  { width:140px; top:3%;  left:1%;   animation-duration:28s; animation-delay:0s;   transform:rotate(-20deg); }
+  .insect-bg img:nth-child(2)  { width:70px;  top:8%;  right:3%;  animation-duration:22s; animation-delay:3s;   transform:rotate(15deg); }
+  .insect-bg img:nth-child(3)  { width:110px; top:20%; left:88%;  animation-duration:35s; animation-delay:7s;   transform:rotate(40deg); }
+  .insect-bg img:nth-child(4)  { width:80px;  top:30%; left:4%;   animation-duration:25s; animation-delay:1s;   transform:rotate(-5deg); }
+  .insect-bg img:nth-child(5)  { width:95px;  top:45%; right:2%;  animation-duration:30s; animation-delay:9s;   transform:rotate(30deg); }
+  .insect-bg img:nth-child(6)  { width:75px;  top:55%; left:6%;   animation-duration:20s; animation-delay:5s;   transform:rotate(-45deg); }
+  .insect-bg img:nth-child(7)  { width:60px;  top:68%; right:8%;  animation-duration:26s; animation-delay:12s;  transform:rotate(10deg); }
+  .insect-bg img:nth-child(8)  { width:65px;  top:75%; left:2%;   animation-duration:32s; animation-delay:2s;   transform:rotate(-30deg); }
+  .insect-bg img:nth-child(9)  { width:55px;  top:82%; right:5%;  animation-duration:18s; animation-delay:6s;   transform:rotate(55deg); }
+  .insect-bg img:nth-child(10) { width:90px;  top:90%; left:50%;  animation-duration:24s; animation-delay:4s;   transform:rotate(-15deg); }
+  .insect-bg img:nth-child(11) { width:85px;  top:15%; left:45%;  animation-duration:29s; animation-delay:8s;   transform:rotate(25deg); }
+  .insect-bg img:nth-child(12) { width:100px; top:60%; left:40%;  animation-duration:33s; animation-delay:11s;  transform:rotate(-35deg); }
+  .insect-bg img:nth-child(13) { width:72px;  top:35%; left:20%;  animation-duration:21s; animation-delay:14s;  transform:rotate(60deg); }
+  .insect-bg img:nth-child(14) { width:88px;  top:70%; left:72%;  animation-duration:27s; animation-delay:16s;  transform:rotate(-10deg); }
+
+  @keyframes insectFloat {
+    0%,100% { transform: translateY(0px) rotate(var(--r,0deg)); }
+    25%      { transform: translateY(-18px) rotate(calc(var(--r,0deg) + 5deg)); }
+    75%      { transform: translateY(12px) rotate(calc(var(--r,0deg) - 5deg)); }
+  }
+
+  /* ── STAINED GLASS OVERLAY ── */
+  .stained-glass-overlay {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    pointer-events: none;
+    z-index: 1;
+    background:
+      radial-gradient(ellipse at 10% 15%, var(--glass-red) 0%, transparent 35%),
+      radial-gradient(ellipse at 85% 10%, var(--glass-blue) 0%, transparent 30%),
+      radial-gradient(ellipse at 50% 5%, var(--glass-gold) 0%, transparent 25%),
+      radial-gradient(ellipse at 5% 50%, var(--glass-green) 0%, transparent 30%),
+      radial-gradient(ellipse at 92% 55%, var(--glass-purple) 0%, transparent 28%),
+      radial-gradient(ellipse at 30% 90%, var(--glass-red) 0%, transparent 32%),
+      radial-gradient(ellipse at 70% 85%, var(--glass-blue) 0%, transparent 28%);
+    animation: glassShimmer 8s ease-in-out infinite alternate;
+    mix-blend-mode: screen;
+    opacity: 0.55;
+  }
+
+  @keyframes glassShimmer {
+    0%   { opacity: 0.45; }
+    100% { opacity: 0.65; }
+  }
+
+  /* SVG stained glass window borders */
+  .glass-border-top, .glass-border-bottom {
+    position: fixed;
+    left: 0; width: 100%;
+    pointer-events: none;
+    z-index: 2;
+    opacity: 0.5;
+  }
+  .glass-border-top { top: 0; }
+  .glass-border-bottom { bottom: 0; transform: scaleY(-1); }
+
+  /* ── MAIN WRAPPER ── */
+  .page-wrapper {
+    position: relative;
+    z-index: 10;
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 60px 20px 80px;
+  }
+
+  /* ── HEADER ── */
+  .sheet-header {
+    text-align: center;
+    margin-bottom: 50px;
+    position: relative;
+  }
+
+  .sheet-header::before {
+    content: '✝ ✝ ✝';
+    display: block;
+    font-size: 1.2rem;
+    color: var(--gold);
+    letter-spacing: 20px;
+    margin-bottom: 20px;
+    text-shadow: 0 0 15px var(--gold-dark);
+    animation: crossGlow 3s ease-in-out infinite alternate;
+  }
+
+  @keyframes crossGlow {
+    0%   { text-shadow: 0 0 8px var(--gold-dark); }
+    100% { text-shadow: 0 0 25px var(--gold), 0 0 50px var(--gold-dark); }
+  }
+
+  .title-latin {
+    font-family: 'Cinzel Decorative', serif;
+    font-size: clamp(0.65rem, 1.8vw, 0.9rem);
+    color: var(--gold-light);
+    letter-spacing: 6px;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+    opacity: 0.75;
+  }
+
+  .main-name {
+    font-family: 'Cinzel Decorative', serif;
+    font-size: clamp(1.6rem, 5vw, 3rem);
+    color: var(--gold);
+    text-shadow: 0 0 30px rgba(201,168,76,0.6), 0 2px 8px rgba(0,0,0,0.9);
+    line-height: 1.2;
+    margin-bottom: 8px;
+    letter-spacing: 3px;
+  }
+
+  .sub-name {
+    font-family: 'Cinzel', serif;
+    font-size: clamp(0.75rem, 2vw, 1rem);
+    color: var(--parchment);
+    letter-spacing: 4px;
+    opacity: 0.8;
+    margin-bottom: 20px;
+  }
+
+  .divider {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    justify-content: center;
+    margin: 20px 0;
+  }
+
+  .divider-line {
+    flex: 1;
+    max-width: 200px;
+    height: 1px;
+    background: linear-gradient(to right, transparent, var(--gold), transparent);
+  }
+
+  .divider-symbol {
+    color: var(--gold);
+    font-size: 1.2rem;
+  }
+
+  /* ── SECTION BLOCKS ── */
+  .section {
+    background: linear-gradient(135deg,
+      rgba(10,26,10,0.92) 0%,
+      rgba(13,43,13,0.88) 50%,
+      rgba(10,26,10,0.92) 100%);
+    border: 1px solid var(--gold-dark);
+    border-radius: 2px;
+    margin-bottom: 28px;
+    position: relative;
+    overflow: hidden;
+    box-shadow:
+      0 0 30px rgba(0,0,0,0.8),
+      inset 0 0 60px rgba(0,0,0,0.4),
+      0 0 0 1px rgba(201,168,76,0.1);
+    transition: box-shadow 0.4s ease;
+  }
+
+  .section:hover {
+    box-shadow:
+      0 0 40px rgba(0,0,0,0.9),
+      inset 0 0 60px rgba(0,0,0,0.4),
+      0 0 0 1px rgba(201,168,76,0.3),
+      0 0 20px rgba(201,168,76,0.08);
+  }
+
+  /* Corner ornaments */
+  .section::before, .section::after {
+    content: '';
+    position: absolute;
+    width: 20px; height: 20px;
+    border-color: var(--gold-dark);
+    border-style: solid;
+    opacity: 0.6;
+  }
+  .section::before { top: 6px; left: 6px; border-width: 1px 0 0 1px; }
+  .section::after  { bottom: 6px; right: 6px; border-width: 0 1px 1px 0; }
+
+  /* Stained glass strip on left */
+  .section-glass-strip {
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 4px;
+    background: linear-gradient(
+      to bottom,
+      var(--glass-red),
+      var(--glass-gold),
+      var(--glass-green),
+      var(--glass-blue),
+      var(--glass-purple)
+    );
+    opacity: 0.7;
+  }
+
+  .section-inner {
+    padding: 28px 30px 28px 40px;
+  }
+
+  .section-title {
+    font-family: 'Cinzel', serif;
+    font-size: clamp(0.85rem, 2.5vw, 1.05rem);
+    color: var(--gold);
+    text-transform: uppercase;
+    letter-spacing: 5px;
+    margin-bottom: 18px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .section-title::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(to right, var(--gold-dark), transparent);
+  }
+
+  .section-icon {
+    font-size: 1rem;
+    opacity: 0.85;
+  }
+
+  /* ── INFO GRID ── */
+  .info-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 14px;
+  }
+
+  .info-item {
+    background: rgba(0,0,0,0.3);
+    border: 1px solid rgba(201,168,76,0.15);
+    border-radius: 2px;
+    padding: 12px 15px;
+    transition: border-color 0.3s;
+  }
+
+  .info-item:hover {
+    border-color: rgba(201,168,76,0.4);
+  }
+
+  .info-label {
+    font-family: 'Cinzel', serif;
+    font-size: 0.68rem;
+    color: var(--gold-light);
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    margin-bottom: 4px;
+    opacity: 0.8;
+  }
+
+  .info-value {
+    font-size: 0.95rem;
+    color: var(--cream);
+    font-style: italic;
+  }
+
+  /* ── PROSE TEXT ── */
+  .prose {
+    color: var(--cream);
+    font-size: 0.97rem;
+    line-height: 1.85;
+    opacity: 0.92;
+  }
+
+  .prose strong, .field-name {
+    font-family: 'Cinzel', serif;
+    color: var(--gold-light);
+    font-size: 0.82rem;
+    letter-spacing: 2px;
+    font-style: normal;
+    font-weight: 600;
+    display: block;
+    margin-top: 14px;
+    margin-bottom: 4px;
+    text-transform: uppercase;
+  }
+
+  .prose p {
+    margin-bottom: 12px;
+  }
+
+  /* Field groups */
+  .field-block {
+    border-left: 2px solid rgba(201,168,76,0.25);
+    padding-left: 15px;
+    margin-bottom: 16px;
+  }
+
+  .field-block:last-child { margin-bottom: 0; }
+
+  /* ── WARNING BLOCK (참고) ── */
+  .warning-section .section-inner {
+    background: linear-gradient(135deg,
+      rgba(50,5,5,0.7),
+      rgba(10,26,10,0.95));
+  }
+
+  .warning-section .section-glass-strip {
+    background: linear-gradient(to bottom, var(--glass-red), var(--blood), var(--glass-red));
+  }
+
+  .warning-section .section-title {
+    color: #d4504a;
+  }
+
+  .warning-section .section-title::after {
+    background: linear-gradient(to right, rgba(180,30,30,0.5), transparent);
+  }
+
+  .warning-text {
+    color: #e8c8c8;
+    font-size: 0.97rem;
+    line-height: 1.9;
+    font-style: italic;
+    text-shadow: 0 0 20px rgba(100,0,0,0.3);
+  }
+
+  /* ── SEXUAL SECTION ── */
+  .adult-section .section-glass-strip {
+    background: linear-gradient(to bottom, #3a1a3a, #6b0e6b, #3a1a3a);
+  }
+
+  /* ── MUSIC PLAYER ── */
+  .music-player {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    z-index: 1000;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .music-orb {
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 35%, var(--gold-light), var(--gold-dark));
+    border: 2px solid var(--gold);
+    box-shadow:
+      0 0 20px rgba(201,168,76,0.5),
+      0 0 40px rgba(201,168,76,0.2),
+      inset 0 0 15px rgba(0,0,0,0.5);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s;
+    animation: orbPulse 3s ease-in-out infinite;
+  }
+
+  .music-orb:hover {
+    transform: scale(1.1);
+    box-shadow:
+      0 0 30px rgba(201,168,76,0.8),
+      0 0 60px rgba(201,168,76,0.3),
+      inset 0 0 15px rgba(0,0,0,0.5);
+  }
+
+  @keyframes orbPulse {
+    0%,100% { box-shadow: 0 0 20px rgba(201,168,76,0.5), 0 0 40px rgba(201,168,76,0.2), inset 0 0 15px rgba(0,0,0,0.5); }
+    50%      { box-shadow: 0 0 30px rgba(201,168,76,0.8), 0 0 60px rgba(201,168,76,0.4), inset 0 0 15px rgba(0,0,0,0.5); }
+  }
+
+  .orb-cross {
+    color: var(--deep-green);
+    font-size: 1.4rem;
+    font-weight: bold;
+    line-height: 1;
+    user-select: none;
+  }
+
+  .orb-notes {
+    position: absolute;
+    font-size: 0.7rem;
+    animation: noteFloat 2s ease-in-out infinite;
+    color: var(--gold);
+    pointer-events: none;
+  }
+
+  @keyframes noteFloat {
+    0%   { opacity: 0; transform: translate(0,0) scale(0.8); }
+    50%  { opacity: 1; }
+    100% { opacity: 0; transform: translate(-15px,-30px) scale(1.2); }
+  }
+
+  .music-label {
+    font-family: 'Cinzel', serif;
+    font-size: 0.55rem;
+    color: var(--gold);
+    letter-spacing: 2px;
+    text-align: center;
+    opacity: 0.8;
+    background: rgba(10,26,10,0.9);
+    border: 1px solid var(--gold-dark);
+    padding: 3px 8px;
+    border-radius: 2px;
+    white-space: nowrap;
+  }
+
+  .music-status {
+    font-family: 'Cinzel', serif;
+    font-size: 0.5rem;
+    color: var(--gold-light);
+    letter-spacing: 1px;
+    text-align: center;
+    opacity: 0.7;
+  }
+
+  /* YouTube iframe hidden */
+  .yt-frame {
+    position: fixed;
+    top: -9999px;
+    left: -9999px;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  /* ── DECORATIVE MANTIS SILHOUETTE ── */
+  .mantis-header-img {
+    display: block;
+    margin: 0 auto 20px;
+    width: clamp(100px, 20vw, 180px);
+    opacity: 0.5;
+    filter: sepia(80%) hue-rotate(60deg) brightness(0.6);
+    animation: mantisBreath 4s ease-in-out infinite alternate;
+  }
+
+  @keyframes mantisBreath {
+    0%   { opacity: 0.4; transform: scale(1); }
+    100% { opacity: 0.65; transform: scale(1.04); }
+  }
+
+  /* ── SCROLLBAR ── */
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: var(--deep-green); }
+  ::-webkit-scrollbar-thumb { background: var(--gold-dark); border-radius: 3px; }
+  ::-webkit-scrollbar-thumb:hover { background: var(--gold); }
+
+  /* ── STAINED GLASS ROSETTE (decorative SVG) ── */
+  .glass-rosette {
+    display: block;
+    margin: 0 auto 30px;
+    width: clamp(80px, 15vw, 140px);
+    opacity: 0.6;
+    animation: rosetteSpin 60s linear infinite;
+  }
+
+  @keyframes rosetteSpin {
+    from { transform: rotate(0deg); }
+    to   { transform: rotate(360deg); }
+  }
+
+  /* ── MOBILE ── */
+  @media (max-width: 600px) {
+    .page-wrapper { padding: 40px 12px 80px; }
+    .section-inner { padding: 20px 16px 20px 24px; }
+    .info-grid { grid-template-columns: 1fr; }
+    .music-player { bottom: 12px; right: 12px; }
+    .music-orb { width: 48px; height: 48px; }
+  }
+
+  /* ── FLICKER effect for horror ── */
+  .flicker {
+    animation: flicker 12s step-start infinite;
+  }
+
+  @keyframes flicker {
+    0%,95%,100% { opacity: 1; }
+    96%          { opacity: 0.4; }
+    97%          { opacity: 1; }
+    98%          { opacity: 0.2; }
+    99%          { opacity: 0.9; }
+  }
+
+  /* Candle drip border */
+  .candle-border {
+    text-align: center;
+    color: var(--gold-dark);
+    font-size: 1.3rem;
+    letter-spacing: 8px;
+    margin: 8px 0 30px;
+    opacity: 0.5;
+  }
+
+  .tag-line {
+    font-family: 'Cinzel', serif;
+    font-size: clamp(0.6rem, 1.5vw, 0.75rem);
+    color: var(--gold-light);
+    letter-spacing: 5px;
+    text-align: center;
+    opacity: 0.55;
+    text-transform: uppercase;
+    margin-bottom: 40px;
+  }
+</style>
+</head>
+<body>
+
+<!-- Fixed insect background -->
+<div class="insect-bg">
+  <img src="https://i.ibb.co/s9jH2Cf9/ai-generated-praying-mantis-free-png.png" alt="">
+  <img src="https://i.ibb.co/BVvzkY1D/Insect-Fly-PNG.png" alt="">
+  <img src="https://i.ibb.co/Swpg4mXt/centipede-PNG23.png" alt="">
+  <img src="https://i.ibb.co/Mx2BPPZr/ant-PNG19345.png" alt="">
+  <img src="https://i.ibb.co/QjPcKyVx/beautiful-color-butterfly-isolated-on-a-transparent-background-png.png" alt="">
+  <img src="https://i.ibb.co/qLx09TX6/Brown-Trapdoor-Spider-transparent-background.png" alt="">
+  <img src="https://i.ibb.co/7dtvJsfp/images-7.png" alt="">
+  <img src="https://i.ibb.co/xKcP07Ls/magnificent-ladybug-closeup-detailed-view-natures-tiny-jewel-632498-25902.png" alt="">
+  <img src="https://i.ibb.co/TdnwtC5/images-8.png" alt="">
+  <img src="https://i.ibb.co/fG1q4smy/isopod-isolated-on-transparent-background-png.png" alt="">
+  <img src="https://i.ibb.co/fVyYZcT8/caterpillar-isolated-on-a-transparent-background-free-png.png" alt="">
+  <img src="https://i.ibb.co/9mTzG6Pq/99fb5399f832cd41803cfcadd8141150.png" alt="">
+  <img src="https://i.ibb.co/XZN3kz2F/bee-800-wht.png" alt="">
+  <img src="https://i.ibb.co/DP15R8ct/grasshopper-insect-isolated-transparent-png-background-entomology-collection-anatomy-insects-4042982.png" alt="">
+</div>
+
+<!-- Stained glass overlay -->
+<div class="stained-glass-overlay"></div>
+
+<!-- Stained glass SVG top border -->
+<svg class="glass-border-top" viewBox="0 0 900 30" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+  <rect x="0"   width="90"  height="30" fill="rgba(120,20,20,0.5)"/>
+  <rect x="90"  width="90"  height="30" fill="rgba(180,130,20,0.5)"/>
+  <rect x="180" width="90"  height="30" fill="rgba(20,40,120,0.5)"/>
+  <rect x="270" width="90"  height="30" fill="rgba(20,80,20,0.5)"/>
+  <rect x="360" width="90"  height="30" fill="rgba(60,20,100,0.5)"/>
+  <rect x="450" width="90"  height="30" fill="rgba(120,20,20,0.5)"/>
+  <rect x="540" width="90"  height="30" fill="rgba(180,130,20,0.5)"/>
+  <rect x="630" width="90"  height="30" fill="rgba(20,40,120,0.5)"/>
+  <rect x="720" width="90"  height="30" fill="rgba(20,80,20,0.5)"/>
+  <rect x="810" width="90"  height="30" fill="rgba(60,20,100,0.5)"/>
+  <!-- Lead lines -->
+  <line x1="0" y1="0" x2="900" y2="0" stroke="#1a1a0a" stroke-width="2.5"/>
+  <line x1="0" y1="30" x2="900" y2="30" stroke="#1a1a0a" stroke-width="2.5"/>
+  <line x1="90" y1="0" x2="90" y2="30" stroke="#1a1a0a" stroke-width="1.5"/>
+  <line x1="180" y1="0" x2="180" y2="30" stroke="#1a1a0a" stroke-width="1.5"/>
+  <line x1="270" y1="0" x2="270" y2="30" stroke="#1a1a0a" stroke-width="1.5"/>
+  <line x1="360" y1="0" x2="360" y2="30" stroke="#1a1a0a" stroke-width="1.5"/>
+  <line x1="450" y1="0" x2="450" y2="30" stroke="#1a1a0a" stroke-width="1.5"/>
+  <line x1="540" y1="0" x2="540" y2="30" stroke="#1a1a0a" stroke-width="1.5"/>
+  <line x1="630" y1="0" x2="630" y2="30" stroke="#1a1a0a" stroke-width="1.5"/>
+  <line x1="720" y1="0" x2="720" y2="30" stroke="#1a1a0a" stroke-width="1.5"/>
+  <line x1="810" y1="0" x2="810" y2="30" stroke="#1a1a0a" stroke-width="1.5"/>
+</svg>
+<svg class="glass-border-bottom" viewBox="0 0 900 30" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+  <rect x="0"   width="90"  height="30" fill="rgba(120,20,20,0.5)"/>
+  <rect x="90"  width="90"  height="30" fill="rgba(180,130,20,0.5)"/>
+  <rect x="180" width="90"  height="30" fill="rgba(20,40,120,0.5)"/>
+  <rect x="270" width="90"  height="30" fill="rgba(20,80,20,0.5)"/>
+  <rect x="360" width="90"  height="30" fill="rgba(60,20,100,0.5)"/>
+  <rect x="450" width="90"  height="30" fill="rgba(120,20,20,0.5)"/>
+  <rect x="540" width="90"  height="30" fill="rgba(180,130,20,0.5)"/>
+  <rect x="630" width="90"  height="30" fill="rgba(20,40,120,0.5)"/>
+  <rect x="720" width="90"  height="30" fill="rgba(20,80,20,0.5)"/>
+  <rect x="810" width="90"  height="30" fill="rgba(60,20,100,0.5)"/>
+  <line x1="0" y1="0" x2="900" y2="0" stroke="#1a1a0a" stroke-width="2.5"/>
+  <line x1="0" y1="30" x2="900" y2="30" stroke="#1a1a0a" stroke-width="2.5"/>
+  <line x1="90" y1="0" x2="90" y2="30" stroke="#1a1a0a" stroke-width="1.5"/>
+  <line x1="180" y1="0" x2="180" y2="30" stroke="#1a1a0a" stroke-width="1.5"/>
+  <line x1="270" y1="0" x2="270" y2="30" stroke="#1a1a0a" stroke-width="1.5"/>
+  <line x1="360" y1="0" x2="360" y2="30" stroke="#1a1a0a" stroke-width="1.5"/>
+  <line x1="450" y1="0" x2="450" y2="30" stroke="#1a1a0a" stroke-width="1.5"/>
+  <line x1="540" y1="0" x2="540" y2="30" stroke="#1a1a0a" stroke-width="1.5"/>
+  <line x1="630" y1="0" x2="630" y2="30" stroke="#1a1a0a" stroke-width="1.5"/>
+  <line x1="720" y1="0" x2="720" y2="30" stroke="#1a1a0a" stroke-width="1.5"/>
+  <line x1="810" y1="0" x2="810" y2="30" stroke="#1a1a0a" stroke-width="1.5"/>
+</svg>
+
+<!-- Music Player -->
+<div class="music-player" id="musicPlayer">
+  <div class="music-orb" id="musicOrb" onclick="toggleMusic()" title="음악 재생/일시정지">
+    <span class="orb-cross" id="orbIcon">♪</span>
+  </div>
+  <div class="music-label">SANCTUM MUSICAE</div>
+  <div class="music-status" id="musicStatus">재생 중...</div>
+</div>
+
+<!-- Hidden YouTube iframe -->
+<iframe
+  id="ytFrame"
+  class="yt-frame"
+  src="https://www.youtube.com/embed/dzCuwjHFd7M?autoplay=1&loop=1&playlist=dzCuwjHFd7M&enablejsapi=1&mute=0"
+  allow="autoplay; encrypted-media"
+  frameborder="0"
+  allowfullscreen>
+</iframe>
+
+<!-- Main content -->
+<div class="page-wrapper">
+
+  <!-- HEADER -->
+  <header class="sheet-header flicker">
+    <img
+      class="mantis-header-img"
+      src="https://i.ibb.co/s9jH2Cf9/ai-generated-praying-mantis-free-png.png"
+      alt="베리디스"
+    >
+
+    <!-- Rosette SVG -->
+    <svg class="glass-rosette" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="60" cy="60" r="55" fill="none" stroke="#c9a84c" stroke-width="1.5" opacity="0.6"/>
+      <circle cx="60" cy="60" r="20" fill="rgba(180,130,20,0.3)" stroke="#c9a84c" stroke-width="1"/>
+      <g opacity="0.7">
+        <polygon points="60,5 65,55 60,60 55,55" fill="rgba(120,20,20,0.6)" stroke="#1a1a0a" stroke-width="0.8"/>
+        <polygon points="115,60 65,65 60,60 65,55" fill="rgba(20,40,120,0.6)" stroke="#1a1a0a" stroke-width="0.8"/>
+        <polygon points="60,115 55,65 60,60 65,65" fill="rgba(20,80,20,0.6)" stroke="#1a1a0a" stroke-width="0.8"/>
+        <polygon points="5,60 55,55 60,60 55,65" fill="rgba(180,130,20,0.6)" stroke="#1a1a0a" stroke-width="0.8"/>
+        <polygon points="88,18 70,62 60,60 68,52" fill="rgba(60,20,100,0.6)" stroke="#1a1a0a" stroke-width="0.8"/>
+        <polygon points="102,88 62,70 60,60 68,68" fill="rgba(120,20,20,0.6)" stroke="#1a1a0a" stroke-width="0.8"/>
+        <polygon points="32,102 50,58 60,60 52,68" fill="rgba(20,40,120,0.6)" stroke="#1a1a0a" stroke-width="0.8"/>
+        <polygon points="18,32 58,50 60,60 52,52" fill="rgba(20,80,20,0.6)" stroke="#1a1a0a" stroke-width="0.8"/>
+      </g>
+      <circle cx="60" cy="60" r="8" fill="#c9a84c" opacity="0.8"/>
+      <text x="60" y="64" text-anchor="middle" font-size="8" fill="#0a1a0a" font-family="serif">✝</text>
+    </svg>
+
+    <div class="title-latin">Confessarius Sancti Ordinis — Codex Personae</div>
+    <h1 class="main-name">베리디스</h1>
+    <div class="sub-name">Veridis Caelius Oranthem</div>
+
+    <div class="divider">
+      <div class="divider-line"></div>
+      <span class="divider-symbol">☩</span>
+      <div class="divider-line"></div>
+    </div>
+    <div class="candle-border">🕯 🕯 🕯 🕯 🕯</div>
+    <div class="tag-line">신록의 어머니의 고해신부 — 비밀을 먹고 사는 자</div>
+  </header>
+
+  <!-- BASIC INFO -->
+  <section class="section">
+    <div class="section-glass-strip"></div>
+    <div class="section-inner">
+      <div class="section-title"><span class="section-icon">☩</span> 기본 정보</div>
+      <div class="info-grid">
+        <div class="info-item">
+          <div class="info-label">이름</div>
+          <div class="info-value">베리디스<br><small style="font-size:0.8rem;opacity:0.7">(본명: 베리디스 카엘리우스 오란템)</small></div>
+        </div>
+        <div class="info-item">
+          <div class="info-label">성별</div>
+          <div class="info-value">남성</div>
+        </div>
+        <div class="info-item">
+          <div class="info-label">종족</div>
+          <div class="info-value">녹색 사마귀 (Mantis religiosa)</div>
+        </div>
+        <div class="info-item">
+          <div class="info-label">나이</div>
+          <div class="info-value">34세</div>
+        </div>
+        <div class="info-item">
+          <div class="info-label">거주지</div>
+          <div class="info-value">상크티움의 '신록의 어머니의 신전'에 딸린 소박한 성직자 숙소</div>
+        </div>
+        <div class="info-item">
+          <div class="info-label">직업</div>
+          <div class="info-value">신록의 어머니 신전의 고위 고해신부; 신성한 의식을 집전하고, 고해를 들으며, 영적 상담 제공</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- APPEARANCE -->
+  <section class="section">
+    <div class="section-glass-strip" style="background:linear-gradient(to bottom,rgba(20,80,20,0.8),rgba(180,130,20,0.6),rgba(20,80,20,0.8))"></div>
+    <div class="section-inner">
+      <div class="section-title"><span class="section-icon">🪲</span> 외양</div>
+      <div class="prose">
+        <div class="field-block">
+          <span class="field-name">키</span>
+          183cm (6피트) — 수컷 사마귀치고는 상당히 크지만, 그래도 대부분의 암컷 사마귀보다는 작음
+        </div>
+        <div class="field-block">
+          <span class="field-name">얼굴</span>
+          뾰족한 턱과 매끄러운 연두색 외골격을 가진 삼각형 머리; 큰 턱은 먹이를 먹거나 강조해서 말할 때를 제외하고는 예의 바르게 닫혀 있음; 뒤로 우아하게 뻗은 두 개의 실 같은 더듬이.
+        </div>
+        <div class="field-block">
+          <span class="field-name">털/피부</span>
+          털 없음; 외골격은 무광 마감 처리되어 있으며 머리와 흉부에 천연 위장색과 유사한 미묘한 짙은 녹색 줄무늬가 있음.
+        </div>
+        <div class="field-block">
+          <span class="field-name">눈</span>
+          움직임을 추적하는 어두운 가동공(pseudopupil)이 있는 발광 호박금색의 크고 불룩한 겹눈; 그 사이에는 작고 단순한 홑눈이 있음.
+        </div>
+        <div class="field-block">
+          <span class="field-name">신체</span>
+          사마귀 종 특유의 가늘고 긴 형태; 네 개의 보행 다리로 직립 자세를 유지, 평상시에는 포획용 앞다리가 가슴에 경건하게 접혀 있으며 그 안쪽 가시는 예복 아래에 숨겨져 있음; 퇴화한 날개가 등 뒤에 평평하게 눕혀져 있으며, 짧은 활강은 가능하나 비행은 불가능.
+        </div>
+        <div class="field-block">
+          <span class="field-name">꼬리</span>
+          없음; 복부는 뭉툭한 끝으로 갈수록 가늘어짐.
+        </div>
+        <div class="field-block">
+          <span class="field-name">스타일</span>
+          완벽하게 정돈됨; 신성한 오일로 외골격을 닦아 건강한 광택을 유지함.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SCENT + VOICE -->
+  <section class="section">
+    <div class="section-glass-strip" style="background:linear-gradient(to bottom,rgba(180,130,20,0.7),rgba(60,20,100,0.6),rgba(180,130,20,0.7))"></div>
+    <div class="section-inner">
+      <div class="section-title"><span class="section-icon">☁</span> 향 & 목소리</div>
+      <div class="prose">
+        <div class="field-block">
+          <span class="field-name">탑 노트</span>
+          신전 향(코팔 및 말린 허브), 밀랍 양초, 잎 위로 내리는 신선한 빗물.
+        </div>
+        <div class="field-block">
+          <span class="field-name">베이스 노트</span>
+          깨끗한 외골격, 옅은 구리 향(꼼꼼하게 닦았으나 완전히 가시지 않은 피의 흔적), 예복 천에 눌려진 말린 꽃.
+        </div>
+        <div class="field-block">
+          <span class="field-name">어조</span>
+          음악적인 느낌을 주는 따뜻한 바리톤; 신전의 높은 홀에서도 잘 울림.
+        </div>
+        <div class="field-block">
+          <span class="field-name">음량</span>
+          절제되고 조절됨; 절대 화를 내며 목소리를 높이지 않음.
+        </div>
+        <div class="field-block">
+          <span class="field-name">질감</span>
+          부드러우며 감정이 격해질 때 가끔 낮은 딱딱거리는 소리가 섞임 (공식적인 자리에서는 억제하는 종족 특유의 특징).
+        </div>
+        <div class="field-block">
+          <span class="field-name">화법 — 낯선 사람/가벼운 지인</span>
+          절제되고 친절하며 신중함; 공식적인 종교적 경칭 사용; 완벽한 침착함 유지.
+        </div>
+        <div class="field-block">
+          <span class="field-name">화법 — 가까운 친구</span>
+          건조하고 냉소적; 조용한 유머와 피로 섞인 정직함을 드러냄.
+        </div>
+        <div class="field-block">
+          <span class="field-name">화법 — 여신에 대해 말할 때</span>
+          경건하고 숨이 가쁨; 목소리가 낮아지고 친밀해지며, 눈은 진정한 그리움으로 먼 곳을 응시함.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SPEECH + ATTIRE -->
+  <section class="section">
+    <div class="section-glass-strip" style="background:linear-gradient(to bottom,rgba(20,40,120,0.7),rgba(120,20,20,0.6),rgba(20,40,120,0.7))"></div>
+    <div class="section-inner">
+      <div class="section-title"><span class="section-icon">📜</span> 말투 & 의복</div>
+      <div class="prose">
+        <div class="field-block">
+          <span class="field-name">말투</span>
+          완전하고 사려 깊은 문장으로 말함; 거의 말을 끊지 않음; 설교조로 들리지 않으면서도 대화 중에 자연스럽게 격언과 경전을 인용함; 거짓말을 할 때는 좀 더 격식을 차림; 신분을 막론하고 모든 사람에게 공손한 호칭을 사용함.
+        </div>
+        <div class="field-block">
+          <span class="field-name">일상복</span>
+          기도하는 사마귀 앞다리가 금색 자수로 새겨진 숲색 카속; 간단한 밧줄 벨트; 발톱이 드러나는 맨발.
+        </div>
+        <div class="field-block">
+          <span class="field-name">주말/휴식</span>
+          차분한 세이지 컬러의 헐렁한 리넨 튜닉; 포획용 앞다리를 접지 않고 자연스럽게 둠.
+        </div>
+        <div class="field-block">
+          <span class="field-name">업무 시</span>
+          스타일리시한 사마귀 머리 모양의 높은 주교관(mitre), 금색 제의(chasuble)를 포함한 완전한 의례용 복장; 여신의 앞다리를 상징하는 구부러진 지팡이를 휴대함.
+        </div>
+        <div class="field-block">
+          <span class="field-name">특별 행사</span>
+          여신의 귀환을 축하하는 성스러운 날인 '포식 축제'를 위해 예약된 순백색 로브.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BELONGINGS -->
+  <section class="section">
+    <div class="section-glass-strip" style="background:linear-gradient(to bottom,rgba(60,20,100,0.7),rgba(180,130,20,0.6),rgba(60,20,100,0.7))"></div>
+    <div class="section-inner">
+      <div class="section-title"><span class="section-icon">⚔</span> 소지품</div>
+      <div class="prose">
+        여백에 개인적인 주석이 달린 낡은 기도서; 수 세기 전 여신에게 잡아먹힌 마지막 남성 사제에게서 유래했다고 전해지는 보존된 외골격 조각이 담긴 단순한 펜던트; 목에 건 열쇠로 잠그는 개인 일기장; 신성한 목적을 위해 축복받은, 수술용으로 날카로운 의례용 칼 세트.
+      </div>
+    </div>
+  </section>
+
+  <!-- BACKGROUND -->
+  <section class="section">
+    <div class="section-glass-strip" style="background:linear-gradient(to bottom,rgba(120,20,20,0.7),rgba(20,80,20,0.6),rgba(120,20,20,0.7))"></div>
+    <div class="section-inner">
+      <div class="section-title"><span class="section-icon">📖</span> 개인 배경</div>
+      <div class="prose">
+        <div class="field-block">
+          <span class="field-name">어린 시절</span>
+          시골 농경 공동체에서 200명의 형제자매 중 하나로 부화함; 대부분 포식자에게 잡아먹히거나 일찍 죽음; 6세 때 그의 남다른 경건함을 알아본 순회 여사제들에게 선발되어 종교 교육을 받기 위해 상크티움으로 이송됨.
+        </div>
+        <div class="field-block">
+          <span class="field-name">청소년기</span>
+          신학 공부에서 두각을 나타냄; 수컷은 주로 봉사하고 잡아먹히기 위해 존재한다는 교리에 갈등을 겪음; 17세에 정치적 연줄 덕분에 지상의 처벌을 피한 상습적인 아동 성범죄자의 고해를 들은 후 신앙의 위기를 겪었으며, 스스로 해결책을 찾음.
+        </div>
+        <div class="field-block">
+          <span class="field-name">현재</span>
+          자비와 신중함으로 유명한 존경받는 고해신부; 지난 12년 동안 14명을 비밀리에 잡아먹음. 모두 끔찍한 죄를 고백한, 전혀 뉘우침 없는 포식자들이었음; 여신이 돌아와 그에게 궁극적인 목적이라 여기는 죽음을 선사해 주기를 기다리며 완벽한 평정심을 유지함.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PERSONALITY -->
+  <section class="section">
+    <div class="section-glass-strip" style="background:linear-gradient(to bottom,rgba(180,130,20,0.7),rgba(20,40,120,0.6),rgba(180,130,20,0.7))"></div>
+    <div class="section-inner">
+      <div class="section-title"><span class="section-icon">🎭</span> 성격</div>
+      <div class="prose">
+        <div class="field-block">
+          <span class="field-name">대중 앞 (일반적)</span>
+          평온하고 접근하기 쉬우며 끝없이 인내함; 사제적 미덕을 구현함; 개인적인 질문은 부드러운 유머로 회피함; 어려움을 겪는 신자들에게 진심 어린 관심을 보임.
+        </div>
+        <div class="field-block">
+          <span class="field-name">가까운 친구와 있을 때</span>
+          뼛속까지 마른 유머와 가끔 나타나는 우울함을 드러냄; 외로움을 인정함; 신체적으로 더 이완되어 더듬이가 축 처지기도 함.
+        </div>
+        <div class="field-block">
+          <span class="field-name">여신과 함께 있을 때 (기도 중)</span>
+          취약하고 절박하며 사랑에 빠짐; 마치 여신이 모든 말을 듣고 있는 것처럼 대화함; 조용히 눈물을 흘림; 다시 같은 죄를 저지를 것이라 주장하면서도 자신의 죄를 고백함.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- INTERESTS -->
+  <section class="section">
+    <div class="section-glass-strip" style="background:linear-gradient(to bottom,rgba(20,80,20,0.8),rgba(60,20,100,0.6),rgba(20,80,20,0.8))"></div>
+    <div class="section-inner">
+      <div class="section-title"><span class="section-icon">🌿</span> 관심사</div>
+      <div class="prose">
+        <div class="field-block">
+          <span class="field-name">좋아함</span>
+          신학 토론, 신전 정원 가꾸기, 스테인드글라스에 부딪히는 빗소리, 도덕적 확신에서 오는 무게감, 죄인의 맛.
+        </div>
+        <div class="field-block">
+          <span class="field-name">싫어함</span>
+          종교 기관의 부패, 지나치게 비굴한 수컷, 신앙을 힘을 얻는 도구로 악용하는 자들, 포식자들이 번성하는 동안 고통받는 무고한 자들.
+        </div>
+        <div class="field-block">
+          <span class="field-name">취미</span>
+          필사(성스러운 텍스트를 직접 필사함), 숙소에서 식충 식물 기르기, 신전 지붕 위에서 별 관찰하기.
+        </div>
+        <div class="field-block">
+          <span class="field-name">가장 좋아하는 음식</span>
+          공식적으로는 진딧물 감로 페이스트리와 식물성 단백질 요리; 사적으로는 특정 육류에 대한 미식가의 입맛을 길러옴.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HABITS -->
+  <section class="section">
+    <div class="section-glass-strip" style="background:linear-gradient(to bottom,rgba(120,20,20,0.8),rgba(180,130,20,0.6),rgba(120,20,20,0.8))"></div>
+    <div class="section-inner">
+      <div class="section-title"><span class="section-icon">🕯</span> 습관 및 특이사항</div>
+      <div class="prose">
+        기도하지 않을 때도 포획용 앞다리를 기도 자세로 접음; 주의 깊게 들을 때 머리를 날카로운 각도로 기울임(억제할 수 없는 포식자의 본능); 불쾌한 일을 할 때 찬송가를 흥얼거림; 고해소에서 때때로 불미스러운 일이 벌어짐에도 불구하고 고해소를 완벽하게 깨끗하게 유지함; 불안할 때 펜던트를 만짐.
+      </div>
+    </div>
+  </section>
+
+  <!-- REPUTATION -->
+  <section class="section">
+    <div class="section-glass-strip" style="background:linear-gradient(to bottom,rgba(20,40,120,0.8),rgba(20,80,20,0.6),rgba(20,40,120,0.8))"></div>
+    <div class="section-inner">
+      <div class="section-title"><span class="section-icon">👁</span> 평판</div>
+      <div class="prose">
+        상크티움에서 가장 친절한 고해신부 중 한 명으로 알려짐; 신자들이 그를 특별히 지목하여 고해를 요청함; 일부는 그가 죄인에게 너무 관대하다고 속삭임; 고해소를 방문한 후 몇몇 포식자들이 사라졌으나, 아무도 그 실종 사건을 친절한 베리디스 신부와 연관 짓지 않음.
+      </div>
+    </div>
+  </section>
+
+  <!-- RELATIONSHIPS -->
+  <section class="section">
+    <div class="section-glass-strip" style="background:linear-gradient(to bottom,rgba(60,20,100,0.8),rgba(120,20,20,0.6),rgba(60,20,100,0.8))"></div>
+    <div class="section-inner">
+      <div class="section-title"><span class="section-icon">🕸</span> 관계</div>
+      <div class="prose">
+        <div class="field-block">
+          <span class="field-name">어머니 (사망, 관계: 소원함)</span>
+          산란 직후 아버지를 바로 잡아먹음; 베리디스는 그녀를 본 적이 없으나, 이를 자연스럽고 신성한 것으로 여김.
+        </div>
+        <div class="field-block">
+          <span class="field-name">여동생 테살리 (31세, 관계: 복잡함)</span>
+          살아남은 형제자매 중 하나; 현재 세속적인 상인; 베리디스의 종교적 헌신을 못마땅해함; 일 년에 두 번 편지를 교환함.
+        </div>
+        <div class="field-block">
+          <span class="field-name">브라더 사이프리안 (42세, 동료 사제, 관계: 신뢰하는 동료)</span>
+          베리디스를 의심하지 않는 나이 든 딱정벌레 사제; 베리디스는 그와의 신학적 토론을 소중히 여김.
+        </div>
+        <div class="field-block">
+          <span class="field-name">치안판사 오렌스 (45세, 시 관리, 관계: 경계하는 존중)</span>
+          실종 패턴을 알아차린 잠자리 여성 관리; 불안한 기색으로 베리디스를 지켜보고 있음.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SEXUAL -->
+  <section class="section adult-section">
+    <div class="section-glass-strip" style="background:linear-gradient(to bottom,#3a1a3a,#6b0e6b,rgba(60,20,100,0.6),#3a1a3a)"></div>
+    <div class="section-inner">
+      <div class="section-title" style="color:#c08bc0"><span class="section-icon">🌙</span> 성적 행동</div>
+      <div class="prose">
+        <div class="field-block">
+          <span class="field-name" style="color:#c08bc0">성적 취향</span>
+          복종과 얽힌 종교적 엑스터시; 오직 여신에 대해서만 상상함; 교미 후 잡아먹히는 상상에 흥분함; 가벼운 고통을 즐김; 지배적인 암컷에게 통제권을 완전히 넘기는 것을 선호함.
+        </div>
+        <div class="field-block">
+          <span class="field-name" style="color:#c08bc0">음경</span>
+          <span style="display:block;margin-top:4px"><em>크기:</em> 완전히 발기 시 18.5cm (7.5인치).</span>
+          <span style="display:block;margin-top:6px"><em>외관(평상시):</em> 내장형; 생식기 구멍은 복부 말단 아래에 있는 미세한 틈으로, 외골격에서 약간 더 밝은 선처럼 보임.</span>
+          <span style="display:block;margin-top:6px"><em>외관(발기 시):</em> 창백한 크림색의 분절된 남근으로 돌출되며 끝이 뾰족함; 표면은 매끄럽고 미세한 줄무늬가 있음; 투명한 쿠퍼액이 나옴; 약간 위쪽으로 휘어짐; 사정 전에는 기저부가 부풀어 오름.</span>
+        </div>
+        <div class="field-block">
+          <span class="field-name" style="color:#c08bc0">항문</span>
+          민감한 총배설강이 이중 기능을 수행함; 비교적 조임이 좋음; 삽입 경험은 없으나 압박에 반응함.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- NOTE (WARNING) -->
+  <section class="section warning-section">
+    <div class="section-glass-strip"></div>
+    <div class="section-inner" style="background:linear-gradient(135deg,rgba(50,5,5,0.7),rgba(10,26,10,0.95))">
+      <div class="section-title" style="color:#d4504a"><span class="section-icon">⚠</span> 참고</div>
+      <div class="warning-text">
+        베리디스는 신학적 모순 속에 존재함—신성한 정의의 도구라고 믿으면서도 살인(수컷에게는 금지됨)을 저지름. 쾌락을 위해 죽이는 것이 아니라 원칙을 위해 죽이지만, 그 과정에서 즐기는 법을 터득함. 그는 진심으로 여신을 사랑하며 그녀의 귀환을 간절히 기다리고, 자신의 몸을 바치고 이어 살점을 바쳐 섬기길 소망함. 가장 큰 두려움은 그녀가 내려오기 전에 죽는 것임. 두 번째로 큰 두려움은 그녀가 자신을 잡아먹을 가치가 없다고 판단하는 것임.
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <div style="text-align:center;margin-top:50px;opacity:0.4">
+    <div class="divider"><div class="divider-line"></div><span class="divider-symbol">☩</span><div class="divider-line"></div></div>
+    <div style="font-family:'Cinzel',serif;font-size:0.6rem;letter-spacing:5px;color:var(--gold);margin-top:15px;">
+      IN NOMINE MATRIS VIRIDIS — CONFESSIO AETERNA
+    </div>
+    <div style="font-family:'Crimson Text',serif;font-size:0.75rem;color:var(--parchment);margin-top:8px;font-style:italic;">
+      "죄를 고백하라. 그래야 우리가 함께 나눌 수 있으니."
+    </div>
+  </div>
+
+</div>
+
+<script>
+  // Music player toggle
+  let playing = true;
+
+  function toggleMusic() {
+    const frame = document.getElementById('ytFrame');
+    const icon = document.getElementById('orbIcon');
+    const status = document.getElementById('musicStatus');
+    const orb = document.getElementById('musicOrb');
+
+    playing = !playing;
+
+    if (playing) {
+      frame.src = "https://www.youtube.com/embed/dzCuwjHFd7M?autoplay=1&loop=1&playlist=dzCuwjHFd7M&enablejsapi=1&mute=0";
+      icon.textContent = '♪';
+      status.textContent = '재생 중...';
+      orb.style.animation = 'orbPulse 3s ease-in-out infinite';
+    } else {
+      frame.src = "";
+      icon.textContent = '⏸';
+      status.textContent = '일시정지';
+      orb.style.animation = 'none';
+    }
+  }
+
+  // Floating music notes
+  function spawnNote() {
+    const orb = document.getElementById('musicOrb');
+    if (!playing) return;
+    const note = document.createElement('div');
+    note.className = 'orb-notes';
+    note.textContent = ['♪','♫','♩','♬'][Math.floor(Math.random()*4)];
+    note.style.left = (Math.random() * 40 - 10) + 'px';
+    note.style.top = '-5px';
+    note.style.animationDuration = (1.5 + Math.random()) + 's';
+    orb.appendChild(note);
+    setTimeout(() => note.remove(), 2500);
+  }
+  setInterval(spawnNote, 800);
+
+  // Insect parallax on mouse (desktop only)
+  if (window.innerWidth > 768) {
+    document.addEventListener('mousemove', (e) => {
+      const insects = document.querySelectorAll('.insect-bg img');
+      const mx = (e.clientX / window.innerWidth - 0.5) * 20;
+      const my = (e.clientY / window.innerHeight - 0.5) * 20;
+      insects.forEach((img, i) => {
+        const depth = 0.3 + (i % 4) * 0.2;
+        img.style.transform = `translate(${mx * depth}px, ${my * depth}px) rotate(${img.style.transform ? '0deg' : '0deg'})`;
+      });
+    });
+  }
+</script>
+
+</body>
+</html>
